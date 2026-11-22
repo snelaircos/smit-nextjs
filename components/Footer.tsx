@@ -174,7 +174,7 @@ export default function Footer() {
             <Link href="/algemene-voorwaarden" className="hover:text-white transition-colors">
               Algemene Voorwaarden
             </Link>
-            <a href="https://snelliowebdesign.nl" className="hover:text-white transition-colors">
+            <a href="https://snelliowebdesign.nl/website-laten-maken-installatiebedrijf" target="_blank" rel="noopener" className="hover:text-white transition-colors">
               Website door Snellio Webdesign
             </a>
             <Link href="/privacy" className="hover:text-white transition-colors">
