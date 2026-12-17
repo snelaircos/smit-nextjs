@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import styles from "./Hero.module.css";
 
 const slides = [
   { src: "/project-dakwerk.png", label: "Dakwerk & Lichtkoepels", cat: "Dakwerk" },
@@ -11,177 +12,173 @@ const slides = [
   { src: "/project-dakkapel-zink.png", label: "Dakkapel & Zinkwerk", cat: "Zinkwerk" },
 ];
 
+const van = {
+  src: "/bus-smit.png",
+  width: 2000,
+  height: 2000,
+  sizes: "(min-width: 1360px) 700px, (min-width: 900px) 51vw, 95vw",
+};
+
 export default function HeroVisual() {
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [drive, setDrive] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const gallery = useRef<HTMLDialogElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const touch = useRef(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 3500);
-    return () => clearInterval(timer);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (stage.current) observer.observe(stage.current);
+    const syncMotion = () => {
+      setReduceMotion(reduced.matches);
+      if (reduced.matches) setPaused(true);
+    };
+    reduced.addEventListener("change", syncMotion);
+    syncMotion();
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", syncMotion);
+    };
   }, []);
 
-  return (
-    <div className="relative hidden lg:block" style={{ height: "570px" }}>
+  useEffect(() => {
+    if (paused || !visible) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setCurrent((i) => (i + 1) % slides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [paused, visible]);
 
-      {/* ── Slideshow square — achtergrond linksboven ─────────── */}
-      <div
-        className="absolute top-0 left-0 rounded-2xl overflow-hidden shadow-2xl z-0 bg-[#0a1628]"
-        style={{ width: "83%", aspectRatio: "1 / 1" }}
+  function select(index: number) {
+    setPaused(true);
+    setCurrent((index + slides.length) % slides.length);
+  }
+
+  return (
+    <div
+      ref={stage}
+      className={styles.stage}
+      role="group"
+      aria-label="Projecten van SMIT"
+      onTouchStart={(event) => { touch.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        const distance = touch.current - event.changedTouches[0].clientX;
+        if (Math.abs(distance) > 50) select(current + Math.sign(distance));
+      }}
+    >
+      <button
+        type="button"
+        className={styles.photos}
+        aria-label={`Vergroot projectfoto: ${slides[current].label}`}
+        aria-haspopup="dialog"
+        data-paused={paused || !visible}
+        onClick={() => {
+          setPaused(true);
+          setExpanded(true);
+          gallery.current?.showModal();
+        }}
       >
         {slides.map((slide, i) => (
-          <div
-            key={slide.src}
-            className="absolute inset-0 transition-opacity duration-1000"
-            style={{ opacity: i === current ? 1 : 0 }}
-          >
+          <span key={slide.src} aria-hidden={i !== current} className={styles.photo}>
             <Image
               src={slide.src}
               alt={slide.label}
               fill
-              className="object-cover"
+              sizes="(min-width: 1360px) 650px, (min-width: 900px) 50vw, 100vw"
               priority={i === 0}
             />
-            <div className="absolute inset-0 bg-[#0f1f3d]/25" />
-          </div>
+          </span>
         ))}
+      </button>
 
-        {/* Label bovenaan */}
-        <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-[#0a1628]/85 to-transparent p-4 z-10">
-          <div className="flex items-center gap-2">
-            <span className="bg-[#1d6fe8] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
-              {slides[current].cat}
-            </span>
-            <span className="text-white text-sm font-semibold drop-shadow">
-              {slides[current].label}
-            </span>
-          </div>
-        </div>
+      <div className={styles.caption} aria-live={paused ? "polite" : "off"}>
+        <span>{slides[current].cat}</span>
+        <strong>
+          {slides[current].label}
+          <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+          </svg>
+        </strong>
+      </div>
+      <div className={styles.badge}>
+        <div><span>Snelle</span><span>Service</span></div>
+        <strong>24u</strong>
+        <div><span>Binnen 24u</span><span>aanwezig</span></div>
+      </div>
 
-        {/* Dot indicators */}
-        <div className="absolute bottom-3.5 right-4 flex gap-1.5 z-10">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === current ? "w-5 bg-white" : "w-1.5 bg-white/40"
-              }`}
-              aria-label={`Slide ${i + 1}`}
-            />
+      <svg className={styles.trails} viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#1d6fe8" d="M0 130 Q380 170 700 0V64Q355 171 0 130" />
+        <path fill="#61caff" d="M50 140 Q340 170 700 73V95Q360 167 50 140" />
+      </svg>
+
+      <button
+        type="button"
+        className={styles.van}
+        disabled={reduceMotion}
+        onClick={() => setDrive((value) => value + 1)}
+        aria-label="Bedrijfsbus opnieuw laten aanrijden"
+        title={reduceMotion ? undefined : "Bedrijfsbus opnieuw laten aanrijden"}
+      >
+        <span key={drive} className={styles.vehicle} data-ready={ready}>
+          <Image {...van} className={styles.body} alt="SMIT Installatie Techniek bedrijfsbus" priority onLoad={() => setReady(true)} />
+          <Image {...van} className={styles.front} alt="" />
+          <Image {...van} className={styles.back} alt="" />
+        </span>
+      </button>
+
+      <div className={styles.controls}>
+        <button type="button" aria-label="Vorig project" onClick={() => select(current - 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        </button>
+        <div className={styles.markers}>
+          {slides.map(({ label }, i) => (
+            <button type="button" key={label} aria-label={label} aria-current={current === i} onClick={() => select(i)} />
           ))}
         </div>
+        <button type="button" aria-label="Volgend project" onClick={() => select(current + 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        </button>
+        <button type="button" aria-label={paused ? "Diavoorstelling starten" : "Diavoorstelling pauzeren"} onClick={() => setPaused(!paused)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={paused ? "M7 5v14l11-7z" : "M9 6v12m6-12v12"} />
+          </svg>
+        </button>
       </div>
 
-      {/* ── Bus — transparante PNG, zweeft rechtsonder ────────── */}
-      <div
-        className="absolute z-20"
-        style={{
-          bottom: "-65px",
-          right: "-24px",
-          width: "78%",
-          filter: "drop-shadow(0 24px 48px rgba(0,0,0,0.55))",
+      <dialog
+        className={styles.gallery}
+        ref={gallery}
+        aria-label="Projectfoto’s"
+        onClose={() => setExpanded(false)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") select(current - 1);
+          if (event.key === "ArrowRight") select(current + 1);
         }}
       >
-        <Image
-          src="/bus-smit.png"
-          alt="SMIT Installatie Techniek bedrijfsbus"
-          width={2000}
-          height={2000}
-          className="w-full h-auto"
-          priority
-        />
-      </div>
-
-      {/* ── Ronde badge — net over rechterrand slideshow ─────── */}
-      {/* Slideshow is 70% breed → rechterrand op left:70%      */}
-      {/* Badge gecentreerd op left: calc(70% - 44px) zodat     */}
-      {/* ~44px overlapt en de rest buiten de slideshow valt     */}
-      <div
-        className="absolute z-30"
-        style={{ top: "-18px", left: "calc(83% - 44px)" }}
-      >
-        {/* Outer ring */}
-        <div
-          className="flex items-center justify-center"
-          style={{
-            width: "132px",
-            height: "132px",
-            borderRadius: "50%",
-            background: "conic-gradient(from 200deg, #1d6fe8 0%, #0b4fa8 40%, #1d6fe8 70%, #0b4fa8 100%)",
-            boxShadow: "0 0 0 4px rgba(255,255,255,0.15), 0 10px 48px rgba(13,42,100,0.75)",
-          }}
-        >
-          {/* Inner circle */}
-          <div
-            className="flex flex-col items-center justify-center text-center text-white"
-            style={{
-              width: "114px",
-              height: "114px",
-              borderRadius: "50%",
-              background: "radial-gradient(circle at 40% 35%, #2878f0, #0f4fc0)",
-            }}
-          >
-            <span
-              style={{
-                fontSize: "11px",
-                fontWeight: 800,
-                letterSpacing: "0.10em",
-                textTransform: "uppercase",
-                color: "#a8ceff",
-                lineHeight: 1.15,
-              }}
-            >
-              Snelle
-            </span>
-            <span
-              style={{
-                fontSize: "11px",
-                fontWeight: 800,
-                letterSpacing: "0.10em",
-                textTransform: "uppercase",
-                color: "#a8ceff",
-                lineHeight: 1.15,
-                marginBottom: "3px",
-              }}
-            >
-              Service
-            </span>
-            <span
-              style={{
-                fontSize: "34px",
-                fontWeight: 900,
-                lineHeight: 1,
-                color: "#ffffff",
-              }}
-            >
-              24u
-            </span>
-            <span
-              style={{
-                fontSize: "9px",
-                color: "#c2d9ff",
-                lineHeight: 1.3,
-                marginTop: "3px",
-                fontWeight: 500,
-              }}
-            >
-              Binnen 24u
-            </span>
-            <span
-              style={{
-                fontSize: "9px",
-                color: "#c2d9ff",
-                lineHeight: 1.3,
-                fontWeight: 500,
-              }}
-            >
-              aanwezig
-            </span>
-          </div>
+        <div className={styles.enlarged}>
+          {expanded && (
+            <Image src={slides[current].src} alt={slides[current].label} fill sizes="(max-width: 760px) 96vw, 760px" />
+          )}
         </div>
-      </div>
-
+        <button type="button" aria-label="Sluiten" onClick={() => gallery.current?.close()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19" /></svg>
+        </button>
+        <div className={styles.controls}>
+          <button type="button" aria-label="Vorig project" onClick={() => select(current - 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+          </button>
+          <strong aria-live="polite">{expanded && slides[current].label}</strong>
+          <button type="button" aria-label="Volgend project" onClick={() => select(current + 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+          </button>
+        </div>
+      </dialog>
     </div>
   );
 }
