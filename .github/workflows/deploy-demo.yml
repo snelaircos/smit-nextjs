@@ -15,18 +15,41 @@ jobs:
   deploy:
     name: Build & Deploy demo
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
+    # De verbinding van GitHub naar de VPS valt soms weg ("dial tcp :22: i/o timeout").
+    # Lukt poging 1 niet, dan na 60 s een tweede poging.
     steps:
-      - name: Deploy via SSH
+      - name: Deploy via SSH (poging 1)
+        id: poging1
+        continue-on-error: true
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_KEY }}
           port: ${{ secrets.DEPLOY_PORT || 22 }}
+          timeout: 60s
           script: |
             set -e
             chown -R smitsite:smitsite /var/www/smit-demo
             # Eerst de nieuwste code ophalen, zodat ook een gewijzigd deploy-script meteen meedoet.
+            sudo -u smitsite -H bash -lc 'cd /var/www/smit-demo && git fetch origin && git reset --hard origin/demo && bash scripts/deploy-demo.sh'
+
+      - name: Even wachten voor tweede poging
+        if: steps.poging1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy via SSH (poging 2)
+        if: steps.poging1.outcome == 'failure'
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || 22 }}
+          timeout: 60s
+          script: |
+            set -e
+            chown -R smitsite:smitsite /var/www/smit-demo
             sudo -u smitsite -H bash -lc 'cd /var/www/smit-demo && git fetch origin && git reset --hard origin/demo && bash scripts/deploy-demo.sh'
