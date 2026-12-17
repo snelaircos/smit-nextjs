@@ -162,6 +162,8 @@
   background: radial-gradient(ellipse, #000 10%, #0009 42%, transparent 70%);
   transform: rotate(-2deg);
 }
+/* Geen losse schaduw zonder bus: pas tonen als de busfoto echt geladen is. */
+.vehicle[data-ready="false"]::before { content: none; }
 /* Visible bounds of the van within the original 2000px square PNG. */
 .vehicle img {
   position: absolute;
