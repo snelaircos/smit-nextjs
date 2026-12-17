@@ -103,9 +103,9 @@ export default function Footer() {
                   <p className="text-gray-500 text-xs mb-0.5">E-mail ons</p>
                   <a
                     href="mailto:k.smitinstallatietechniek@outlook.com"
-                    className="hover:text-white transition-colors break-all"
+                    className="hover:text-white transition-colors break-words"
                   >
-                    k.smitinstallatietechniek@outlook.com
+                    k.smitinstallatietechniek@<wbr />outlook.com
                   </a>
                 </div>
               </li>

@@ -162,8 +162,8 @@ export default function OfferteForm({ dienst }: Props) {
             Bel ons op{" "}
             <a href="tel:0629528454" className="font-semibold underline">06 - 29528454</a>
             {" "}of mail naar{" "}
-            <a href="mailto:k.smitinstallatietechniek@outlook.com" className="font-semibold underline break-all">
-              k.smitinstallatietechniek@outlook.com
+            <a href="mailto:k.smitinstallatietechniek@outlook.com" className="font-semibold underline break-words">
+              k.smitinstallatietechniek@<wbr />outlook.com
             </a>.
           </p>
         </div>
