@@ -1,3 +1,5 @@
+import Image from "next/image";
+import styles from "@/components/Home.module.css";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -47,31 +49,33 @@ export default function Home() {
         <Portfolio />
 
         {/* Werkgebied sectie voor SEO */}
-        <section className="py-14 bg-white border-t border-gray-100">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <p className="text-[#1d6fe8] text-sm font-semibold uppercase tracking-widest mb-2">Werkgebied</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0f1f3d] mb-3">
-                Actief in heel Het Gooi en omgeving
-              </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+        <section className={styles.area}>
+          <div className={styles.region}>
+            <div className={styles.intro}>
+              <p className={styles.label}>Werkgebied</p>
+              <h2>Actief in heel Het Gooi en omgeving</h2>
+              <p>
                 Vanuit Kortenhoef zijn we snel ter plaatse in de hele regio. Selecteer uw woonplaats voor meer informatie.
               </p>
+              <div className={styles.photo}>
+                <Image src="/smit-bus.jpg" fill sizes="(min-width: 960px) 460px, 90vw"
+                  alt="De bedrijfsbus van SMIT Installatie Techniek uit Kortenhoef" />
+              </div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mb-6">
+            <div className={styles.places}>
               {locations.slice(0, 16).map((loc) => (
                 <Link
                   key={loc.slug}
                   href={`/werkgebied/${loc.slug}`}
-                  className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2.5 text-gray-700 hover:bg-[#0f1f3d] hover:text-white hover:border-[#0f1f3d] transition-all text-center font-medium"
+                  className={styles.location}
                 >
                   {loc.name}
                   {loc.isHQ && <span className="block text-[10px] text-[#1d6fe8] font-semibold">Thuisbasis</span>}
                 </Link>
               ))}
             </div>
-            <div className="text-center">
-              <Link href="/werkgebied" className="text-[#1d6fe8] text-sm font-semibold hover:underline">
+            <div className={styles.all}>
+              <Link href="/werkgebied">
                 Bekijk alle werkgebieden →
               </Link>
             </div>
@@ -79,10 +83,10 @@ export default function Home() {
         </section>
 
         {/* Interne links voor SEO — populaire combinaties */}
-        <section className="py-12 bg-gray-50">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-lg font-bold text-[#0f1f3d] mb-6">Loodgieter, dakdekker en cv-monteur per plaats</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <section className={styles.directory}>
+          <div className={styles.inner}>
+            <h2 className={styles.subtitle}>Loodgieter, dakdekker en cv-monteur per plaats</h2>
+            <div className={styles.links}>
               {[
                 { href: "/sanitair/hilversum", label: "Loodgieter Hilversum" },
                 { href: "/dakwerk/hilversum", label: "Dakdekker Hilversum" },
@@ -100,7 +104,6 @@ export default function Home() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-700 hover:text-[#1d6fe8] hover:border-[#1d6fe8] transition-all flex items-center justify-between group"
                 >
                   {link.label}
                   <svg className="w-3 h-3 text-gray-300 group-hover:text-[#1d6fe8] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -113,10 +116,14 @@ export default function Home() {
         </section>
 
         <Testimonials />
-        <FAQ items={homeFaq} title="Veelgestelde vragen" />
+        <div className={styles.faq}>
+          <FAQ items={homeFaq} title="Veelgestelde vragen" />
+        </div>
         <CTA />
       </main>
-      <Footer />
+      <div className={styles.footer}>
+        <Footer />
+      </div>
     </>
   );
 }

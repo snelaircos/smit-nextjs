@@ -1,0 +1,116 @@
+/* Only imported by app/page.tsx. Shared FAQ and Footer stay unchanged on other routes. */
+.area, .directory {
+  background: #f3f7fc;
+  color: var(--navy);
+}
+.area { padding-block: clamp(52px, 6vw, 88px) 36px; }
+.region, .inner, .faq section > div, .footer footer > div:first-child, .footer footer > div:last-child > div {
+  width: min(90%, 1224px);
+  margin: auto;
+  padding-inline: 0;
+  max-width: none;
+}
+.region { display: grid; gap: 24px; }
+.label {
+  color: #155dc4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.label::before { content: ""; width: 30px; height: 3px; background: currentColor; }
+.intro h2, .faq h2 {
+  font-size: clamp(32px, 3.65vw, 52px);
+  line-height: 1.07;
+  font-weight: 700;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.intro h2 { margin: 14px 0 20px; }
+.intro p:last-of-type { color: #415671; line-height: 1.65; max-width: 50ch; }
+.photo {
+  position: relative;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 1.98;
+  max-width: 520px;
+}
+.photo img { object-fit: cover; }
+.places, .links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.location {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 600;
+  min-height: 56px;
+  padding: 10px clamp(10px, 1.3vw, 20px);
+  border-radius: 10px;
+  border: 1px solid #dfe7f3;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.location:first-child, .location:hover, .location:focus-visible {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+.location span { color: #92cdff; }
+.all { color: #155dc4; font-weight: 600; font-size: 15px; }
+.all a:hover { text-decoration: underline; }
+.directory { padding-bottom: clamp(52px, 6vw, 88px); }
+.inner { border-top: 1px solid #ccd8e7; padding-top: 36px; }
+.subtitle { font-weight: 700; font-size: clamp(23px, 2vw, 30px); letter-spacing: -.03em; line-height: 1.2; margin-bottom: 20px; }
+.links { grid-template-columns: 1fr; gap: 0 4%; }
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  border-bottom: 1px solid #dce5f0;
+  font-size: 15px;
+  color: #304867;
+}
+.links a:hover { color: #155dc4; }
+.faq section { background: white; padding-block: clamp(52px, 6vw, 88px); }
+.faq section > div { display: grid; }
+.faq h2 + div { max-width: none; }
+.faq button { cursor: pointer; min-height: 64px; padding-inline: 18px; }
+.faq button:hover span, .faq button[aria-expanded=true] span { color: #155dc4; }
+.faq button:focus-visible { outline: 2px solid #1d6fe8; outline-offset: -3px; }
+.faq button + div { padding-inline: 18px; color: #415671; line-height: 1.7; }
+.faq h2 + div > div { border-color: #dce5f0; }
+.footer footer { border-top: 1px solid #ffffff25; }
+.footer footer > div:last-child > div { color: #bdcbe1; padding-bottom: 76px; }
+.footer h4, .footer footer a[href="/werkgebied"], .footer footer a[href="/over-ons"] span:last-child { color: #94ceff; }
+.footer footer a:hover { color: white; text-decoration: underline; }
+@media (width >= 640px) {
+  .links { grid-template-columns: 1fr 1fr; }
+  .places { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (width >= 960px) {
+  .region, .faq section > div { grid-template-columns: 37% 1fr; column-gap: 7%; }
+  .intro { grid-row: span 2; }
+  .region { grid-template-rows: 1fr auto; }
+  .places { grid-template-columns: 1fr 1fr; }
+  .location { padding-block: 6px; min-height: 48px; }
+  .links { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .location { transition: background-color .24s, color .24s; }
+  .links svg { transition: transform .24s; }
+  .links a:hover svg { transform: translateX(4px); }
+  .faq button + div { animation: answer .22s ease-out; }
+  .photo img { transition: transform .7s; }
+  .photo:hover img { transform: scale(1.055); }
+}
+@keyframes answer { from { opacity: .4; transform: translateY(-6px); } }
