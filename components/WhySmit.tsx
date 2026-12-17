@@ -1,3 +1,6 @@
+import Image from "next/image";
+import styles from "./Expertise.module.css";
+
 const reasons = [
   {
     title: "Snel ter plaatse",
@@ -43,21 +46,21 @@ const reasons = [
 
 export default function WhySmit() {
   return (
-    <section id="waarom-smit" className="py-20 bg-[#0f1f3d] text-white">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+    <section id="waarom-smit" className={styles.why}>
+      <div className={styles.inner}>
+        <div className={styles.story}>
           {/* Left: Text */}
           <div>
-            <p className="text-[#1d6fe8] text-sm font-semibold uppercase tracking-widest mb-4">
+            <p className={styles.label}>
               Waarom SMIT
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6 leading-tight">
+            <h2 className={styles.title}>
               Een vakman die gewoon zijn werk goed doet
             </h2>
-            <p className="text-gray-300 text-lg leading-relaxed mb-8">
+            <p className="text-slate-100 mt-6 text-lg leading-relaxed">
               Geen callcenter, geen onderaannemers die u niet kent. Kevin Smit is de vakman die opneemt, langskomt en het werk uitvoert. Persoonlijk, betrouwbaar en met oog voor kwaliteit.
             </p>
-            <p className="text-gray-400 leading-relaxed mb-10">
+            <p className="text-slate-300 mt-4 mb-7 leading-relaxed">
               Als gevestigd installatiebedrijf in Kortenhoef werken we al jaren voor woningeigenaren en bedrijven in Het Gooi en omgeving. We kennen de regio, we kennen de woningen en we weten wat er speelt. Dat maakt een verschil.
             </p>
             <a
@@ -68,21 +71,24 @@ export default function WhySmit() {
             </a>
           </div>
 
-          {/* Right: Reasons grid */}
-          <div className="grid sm:grid-cols-2 gap-5">
-            {reasons.map((reason) => (
-              <div
-                key={reason.title}
-                className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors"
-              >
-                <div className="w-12 h-12 bg-[#1d6fe8]/20 rounded-xl flex items-center justify-center text-[#1d6fe8] mb-4">
-                  {reason.icon}
-                </div>
-                <h3 className="font-bold text-base mb-2">{reason.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{reason.description}</p>
-              </div>
-            ))}
+          <div className={styles.portrait}>
+            <Image src="/kevin-profiel.png" alt="Kevin Smit van SMIT Installatie Techniek" fill
+              sizes="(min-width: 900px) 510px, (min-width: 560px) 500px, 90vw" />
+            <svg viewBox="0 0 520 126" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 5Q154 138 520 92V126H0Z" fill="#1d6fe8" />
+              <path d="M0 46Q160 145 520 99V126H0Z" fill="#65c7ff" />
+              <path d="M0 68Q145 145 520 104V126H0Z" fill="#0f1f3d" />
+            </svg>
           </div>
+        </div>
+        <div className={styles.reasons}>
+          {reasons.map((reason) => (
+            <div key={reason.title}>
+              {reason.icon}
+              <h3>{reason.title}</h3>
+              <p>{reason.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
