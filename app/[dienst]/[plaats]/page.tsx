@@ -324,7 +324,7 @@ export default async function DienstPlaatsPage({
         {/* FAQ */}
         <FAQ
           items={faqItems}
-          title={combo ? `Veelgestelde vragen over ${combo.h1.toLowerCase()}` : `Veelgestelde vragen over een ${service.vakman} in ${location.name}`}
+          title={combo ? `Veelgestelde vragen over ${combo.h1.replace(/^\S+/, (w) => w.toLowerCase())}` : `Veelgestelde vragen over een ${service.vakman} in ${location.name}`}
         />
 
         {/* Andere diensten in deze plaats */}
