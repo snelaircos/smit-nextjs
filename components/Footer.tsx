@@ -21,7 +21,7 @@ const populair = [
 export default function Footer() {
   return (
     <footer className="bg-[#0a1628] text-white">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="site-container py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
@@ -29,7 +29,7 @@ export default function Footer() {
               <span className="block text-2xl font-bold text-white group-hover:text-blue-200 transition-colors">
                 Kevin Smit
               </span>
-              <span className="block text-xs font-semibold uppercase tracking-widest text-[#1d6fe8]">
+              <span className="block text-xs font-semibold uppercase tracking-widest text-blue-300">
                 SMIT Installatie Techniek
               </span>
             </Link>
@@ -89,7 +89,7 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 <div>
-                  <p className="text-gray-500 text-xs mb-0.5">Bel of WhatsApp</p>
+                  <p className="text-slate-400 text-xs mb-0.5">Bel of WhatsApp</p>
                   <a href="tel:0629528454" className="hover:text-white transition-colors">
                     06 - 29528454
                   </a>
@@ -100,7 +100,7 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 <div>
-                  <p className="text-gray-500 text-xs mb-0.5">E-mail ons</p>
+                  <p className="text-slate-400 text-xs mb-0.5">E-mail ons</p>
                   <a
                     href="mailto:k.smitinstallatietechniek@outlook.com"
                     className="hover:text-white transition-colors break-words"
@@ -114,7 +114,7 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
                 </svg>
                 <div>
-                  <p className="text-gray-500 text-xs mb-0.5">Tevreden klant?</p>
+                  <p className="text-slate-400 text-xs mb-0.5">Tevreden klant?</p>
                   <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                     Schrijf een Google-review
                   </a>
@@ -154,7 +154,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/werkgebied" className="text-[#1d6fe8] text-sm font-semibold hover:underline">
+                <Link href="/werkgebied" className="text-blue-300 text-sm font-semibold hover:underline">
                   Alle werkgebieden →
                 </Link>
               </li>
@@ -165,7 +165,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+        <div className="site-container pt-5 pb-[76px] flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} SMIT Installatie Techniek. Alle rechten voorbehouden.</p>
           <div className="flex flex-wrap gap-5">
             <Link href="/over-ons" className="hover:text-white transition-colors">

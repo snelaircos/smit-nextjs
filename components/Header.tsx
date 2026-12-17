@@ -28,7 +28,7 @@ export default function Header() {
     <>
       {/* Top bar */}
       <div className="bg-[#0f1f3d] text-white text-xs py-2.5 hidden md:block">
-        <div className="max-w-[1360px] mx-auto px-[5%] min-[1360px]:px-[68px] flex justify-between items-center">
+        <div className="site-container flex justify-between items-center">
           <a href="tel:0629528454" className="flex gap-2 items-center font-semibold hover:text-blue-300 transition-colors">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-blue-300" aria-hidden="true">
               <path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4q0 2-4 1C10 20 3 13 3 6q0-3 1-3Z" />
@@ -57,7 +57,7 @@ export default function Header() {
           scrolled ? "shadow-lg" : "shadow-sm"
         }`}
       >
-        <div className="max-w-[1360px] mx-auto px-[5%] min-[1360px]:px-[68px] flex items-center justify-between h-16 lg:h-20">
+        <div className="site-container flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 mr-auto md:mr-0">
             <Image src="/logo-nieuw.png" alt="SMIT Installatie Techniek" width={180} height={55} className="w-[130px] lg:w-[180px] h-auto" priority />

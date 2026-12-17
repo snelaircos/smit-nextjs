@@ -13,7 +13,7 @@ const services = [
 export default function Hero() {
   return (
     <section className={styles.hero}>
-      <div className={styles.layout}>
+      <div className={`site-container ${styles.layout}`}>
         <div className={styles.intro}>
           <div className={styles.eyebrow}>
             Snelle Service | Binnen 24 uur ter plekke

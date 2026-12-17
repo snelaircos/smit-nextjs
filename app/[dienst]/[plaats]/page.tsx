@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import styles from "@/components/Subpage.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQ from "@/components/FAQ";
 import OfferteForm from "@/components/OfferteForm";
@@ -100,58 +102,50 @@ export default async function DienstPlaatsPage({
       <Header />
       <main>
         {/* Hero */}
-        <section className="bg-[#0f1f3d] text-white py-14 lg:py-20">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
-              items={[
-                { label: service.name, href: `/${dienst}` },
-                { label: location.name },
-              ]}
-            />
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-5 leading-tight">
-              {combo?.h1 ?? `${vakman} in ${location.name}`}
-            </h1>
-            <p className="text-gray-300 text-lg max-w-2xl leading-relaxed mb-4">
-              {combo?.lead ?? `Op zoek naar een vakkundige ${service.vakman} in ${location.name}? SMIT Installatie Techniek levert professioneel ${service.name.toLowerCase()} in ${location.name} en de omliggende regio. ${location.extraContext ?? location.description}`}
-            </p>
-            <div className="flex flex-wrap gap-4 mt-8">
-              <a
-                href={`/offerte/${dienst}`}
-                className="inline-flex items-center gap-2 bg-[#1d6fe8] text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors text-sm"
-              >
-                Offerte aanvragen →
-              </a>
-              <a
-                href="tel:0629528454"
-                className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/20 transition-colors text-sm border border-white/20"
-              >
-                Bel direct: 06-29528454
-              </a>
-            </div>
+        <PageHero dienst={dienst}>
+          <Breadcrumbs
+            items={[
+              { label: service.name, href: `/${dienst}` },
+              { label: location.name },
+            ]}
+          />
+          <h1>
+            {combo?.h1 ?? `${vakman} in ${location.name}`}
+          </h1>
+          <p>
+            {combo?.lead ?? `Op zoek naar een vakkundige ${service.vakman} in ${location.name}? SMIT Installatie Techniek levert professioneel ${service.name.toLowerCase()} in ${location.name} en de omliggende regio. ${location.extraContext ?? location.description}`}
+          </p>
+          <div className={styles.actions}>
+            <a href={`/offerte/${dienst}`}>
+              Offerte aanvragen →
+            </a>
+            <a href="tel:0629528454">
+              Bel direct: 06-29528454
+            </a>
           </div>
-        </section>
+        </PageHero>
 
         {/* Main content + sidebar */}
-        <section className="py-16 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-3 gap-12">
-              <div className="lg:col-span-2 space-y-10">
+        <section className={styles.content}>
+          <div className="site-container">
+            <div className={styles.columns}>
+              <div className={styles.article}>
 
                 {/* Intro */}
                 <div>
                   {combo ? (
                     <>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#0f1f3d] mb-3">
+                      <h2>
                         {combo.sections[0]?.h2 ?? `${service.name} in ${location.name} — vakkundig en betrouwbaar`}
                       </h2>
-                      <p className="text-gray-600 leading-relaxed">{combo.intro}</p>
+                      <p>{combo.intro}</p>
                     </>
                   ) : (
                     <>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#0f1f3d] mb-3">
+                      <h2>
                         {vakman} in {location.name}: vakkundig en betrouwbaar
                       </h2>
-                      <p className="text-gray-600 leading-relaxed">
+                      <p>
                         {location.description} Bij SMIT Installatie Techniek kunt u rekenen op een ervaren {service.vakman} die het werk netjes uitvoert en u eerlijk adviseert. Geen gedoe, geen verborgen kosten — gewoon vakwerk.
                       </p>
                     </>
@@ -163,27 +157,27 @@ export default async function DienstPlaatsPage({
                   ? combo.sections.map((s, i) => (
                       i === 0 ? null : (
                         <div key={s.h2}>
-                          <h2 className="text-lg sm:text-xl font-bold text-[#0f1f3d] mb-2">{s.h2}</h2>
-                          <p className="text-gray-600 leading-relaxed text-sm">{s.body}</p>
+                          <h2>{s.h2}</h2>
+                          <p>{s.body}</p>
                         </div>
                       )
                     ))
                   : service.sections.slice(0, 4).map((s) => (
                       <div key={s.h2}>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#0f1f3d] mb-2">{s.h2}</h2>
-                        <p className="text-gray-600 leading-relaxed text-sm">{s.body}</p>
+                        <h2>{s.h2}</h2>
+                        <p>{s.body}</p>
                       </div>
                     ))}
 
                 {/* Situaties */}
                 {combo && combo.situaties.length > 0 && (
                   <div>
-                    <h2 className="text-lg sm:text-xl font-bold text-[#0f1f3d] mb-3">
+                    <h2>
                       Wanneer belt u ons?
                     </h2>
-                    <ul className="space-y-2">
+                    <ul className={styles.checklist}>
                       {combo.situaties.map((s) => (
-                        <li key={s} className="flex items-start gap-2 text-sm text-gray-700">
+                        <li key={s}>
                           <svg className="w-4 h-4 text-[#1d6fe8] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                           </svg>
@@ -196,12 +190,12 @@ export default async function DienstPlaatsPage({
 
                 {/* Werkzaamheden (always shown) */}
                 <div>
-                  <h2 className="text-xl font-bold text-[#0f1f3d] mb-3">
+                  <h2>
                     Werkzaamheden van uw {service.vakman} in {location.name}
                   </h2>
-                  <ul className="grid sm:grid-cols-2 gap-2">
+                  <ul className={styles.tasks}>
                     {service.werkzaamheden.map((w) => (
-                      <li key={w} className="flex items-start gap-2 text-sm text-gray-700">
+                      <li key={w}>
                         <svg className="w-4 h-4 text-[#1d6fe8] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
@@ -214,13 +208,13 @@ export default async function DienstPlaatsPage({
                 {/* Werkwijze + waarom SMIT (alleen zonder maatwerkcontent) */}
                 {!combo && (
                   <div>
-                    <h2 className="text-xl font-bold text-[#0f1f3d] mb-3">
+                    <h2>
                       Zo werkt het: een {service.vakman} inschakelen in {location.name}
                     </h2>
-                    <ol className="space-y-3">
+                    <ol className={styles.steps}>
                       {service.werkwijze.map((w, i) => (
-                        <li key={w.stap} className="flex gap-3 text-sm text-gray-700">
-                          <span className="w-7 h-7 rounded-full bg-[#1d6fe8] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                        <li key={w.stap}>
+                          <span>
                             {i + 1}
                           </span>
                           <div>
@@ -234,15 +228,15 @@ export default async function DienstPlaatsPage({
                 )}
                 {!combo && (
                   <div>
-                    <h2 className="text-xl font-bold text-[#0f1f3d] mb-3">
+                    <h2>
                       Waarom SMIT als {service.vakman} in {location.name}
                     </h2>
-                    <p className="text-gray-600 leading-relaxed text-sm mb-4">
+                    <p>
                       {location.extraContext ?? location.description} Kevin Smit woont en werkt in Kortenhoef en rijdt zelf naar {location.name}: u spreekt met de vakman die het werk ook uitvoert, niet met een planner of callcenter.
                     </p>
-                    <ul className="grid sm:grid-cols-2 gap-2">
+                    <ul className={styles.tasks}>
                       {service.trustReasons.map((r) => (
-                        <li key={r} className="flex items-start gap-2 text-sm text-gray-700">
+                        <li key={r}>
                           <svg className="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                           </svg>
@@ -255,20 +249,14 @@ export default async function DienstPlaatsPage({
 
                 {/* CTA block (combo only) */}
                 {combo && (
-                  <div className="bg-[#0f1f3d] rounded-2xl p-8 text-white">
-                    <h2 className="text-xl font-bold mb-3">{combo.ctaHeading}</h2>
-                    <p className="text-gray-300 leading-relaxed mb-5 text-sm">{combo.ctaBody}</p>
-                    <div className="flex flex-wrap gap-3">
-                      <a
-                        href={`/offerte/${dienst}`}
-                        className="inline-flex items-center gap-2 bg-[#1d6fe8] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-blue-600 transition-colors text-sm"
-                      >
+                  <div className={styles.cta}>
+                    <h2>{combo.ctaHeading}</h2>
+                    <p>{combo.ctaBody}</p>
+                    <div className={styles.actions}>
+                      <a href={`/offerte/${dienst}`}>
                         Offerte aanvragen →
                       </a>
-                      <a
-                        href="tel:0629528454"
-                        className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-white/20 transition-colors text-sm border border-white/20"
-                      >
+                      <a href="tel:0629528454">
                         Bel 06-29528454
                       </a>
                     </div>
@@ -278,13 +266,12 @@ export default async function DienstPlaatsPage({
                 {/* Internal links (combo only) */}
                 {combo && combo.internalLinks.length > 0 && (
                   <div>
-                    <h2 className="text-lg font-bold text-[#0f1f3d] mb-3">Gerelateerde pagina&apos;s</h2>
-                    <div className="flex flex-wrap gap-2">
+                    <h2>Gerelateerde pagina&apos;s</h2>
+                    <div className={styles.links}>
                       {combo.internalLinks.map((link) => (
                         <Link
                           key={link.href}
                           href={link.href}
-                          className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-700 hover:text-[#1d6fe8] hover:border-[#1d6fe8] transition-all"
                         >
                           {link.label}
                         </Link>
@@ -295,16 +282,16 @@ export default async function DienstPlaatsPage({
               </div>
 
               {/* Sidebar */}
-              <aside className="space-y-6">
-                <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-                  <h3 className="font-bold text-[#0f1f3d] mb-4 text-base">
+              <aside className={styles.sidebar}>
+                <div className={styles.formCard}>
+                  <h3>
                     Offerte aanvragen
                   </h3>
                   <OfferteForm dienst={dienst} />
                 </div>
 
-                <div className="bg-[#0f1f3d] rounded-2xl p-6 text-white">
-                  <h3 className="font-bold mb-1 text-base">Direct bellen</h3>
+                <div className={styles.callCard}>
+                  <h3>Direct bellen</h3>
                   <p className="text-gray-300 text-sm mb-3">Snel antwoord nodig?</p>
                   <a href="tel:0629528454" className="font-bold text-lg hover:text-blue-300 transition-colors">
                     06 - 29528454
@@ -312,18 +299,17 @@ export default async function DienstPlaatsPage({
                 </div>
 
                 {/* Links naar andere plaatsen */}
-                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                  <h3 className="font-semibold text-[#0f1f3d] text-sm mb-3">
+                <div className={styles.towns}>
+                  <h3>
                     {vakman} in andere plaatsen
                   </h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className={styles.links}>
                     {[...nearby, ...locations.filter((l) => l.slug !== plaats && !nearby.some((n) => n.slug === l.slug))]
                       .slice(0, 8)
                       .map((loc) => (
                         <Link
                           key={loc.slug}
                           href={`/${dienst}/${loc.slug}`}
-                          className="text-xs bg-white border border-gray-200 rounded px-2.5 py-1.5 text-gray-600 hover:text-[#1d6fe8] hover:border-[#1d6fe8] transition-all"
                         >
                           {vakman} {loc.name}
                         </Link>
@@ -342,26 +328,25 @@ export default async function DienstPlaatsPage({
         />
 
         {/* Andere diensten in deze plaats */}
-        <section className="py-12 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl font-bold text-[#0f1f3d] mb-5">
+        <section className={styles.more}>
+          <div className="site-container">
+            <h2>
               Meer diensten in {location.name}
             </h2>
-            <div className="flex flex-wrap gap-3">
+            <div className={styles.links}>
               {services
                 .filter((s) => s.slug !== dienst)
                 .map((s) => (
                   <Link
                     key={s.slug}
                     href={`/${s.slug}/${plaats}`}
-                    className="bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-700 hover:border-[#1d6fe8] hover:text-[#1d6fe8] transition-all"
                   >
                     {cap(s.vakman)} {location.name}
                   </Link>
                 ))}
               <Link
                 href={`/werkgebied/${plaats}`}
-                className="bg-[#0f1f3d] text-white rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-[#1a2f5a] transition-all"
+                className={styles.all}
               >
                 Alle diensten in {location.name}
               </Link>
@@ -369,15 +354,14 @@ export default async function DienstPlaatsPage({
 
             {nearby.length > 0 && (
               <div className="mt-10">
-                <h2 className="text-xl font-bold text-[#0f1f3d] mb-5">
+                <h2>
                   {vakman} in de buurt van {location.name}
                 </h2>
-                <div className="flex flex-wrap gap-3">
+                <div className={styles.links}>
                   {nearby.map((loc) => (
                     <Link
                       key={loc.slug}
                       href={`/${dienst}/${loc.slug}`}
-                      className="bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-700 hover:border-[#1d6fe8] hover:text-[#1d6fe8] transition-all"
                     >
                       {vakman} {loc.name}
                     </Link>

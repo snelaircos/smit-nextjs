@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./OfferteForm.module.css";
 
 type Props = { dienst?: string };
 
@@ -62,7 +63,7 @@ export default function OfferteForm({ dienst }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <form onSubmit={submit} className={styles.form}>
       {/* Honeypot tegen spam — onzichtbaar voor bezoekers, bots vullen het wel in */}
       <div className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -72,65 +73,65 @@ export default function OfferteForm({ dienst }: Props) {
         />
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className={styles.fields}>
         <div>
-          <label htmlFor="naam" className="block text-sm font-medium text-gray-700 mb-1">
-            Naam <span className="text-red-500">*</span>
+          <label htmlFor="naam" className="block text-sm font-semibold text-navy mb-1.5">
+            Naam <span className="text-red-700">*</span>
           </label>
           <input
             id="naam" name="naam" type="text" required
             value={form.naam} onChange={handle}
             placeholder="Uw voor- en achternaam"
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent"
+            className={styles.field}
           />
         </div>
         <div>
-          <label htmlFor="telefoon" className="block text-sm font-medium text-gray-700 mb-1">
-            Telefoonnummer <span className="text-red-500">*</span>
+          <label htmlFor="telefoon" className="block text-sm font-semibold text-navy mb-1.5">
+            Telefoonnummer <span className="text-red-700">*</span>
           </label>
           <input
             id="telefoon" name="telefoon" type="tel" required
             value={form.telefoon} onChange={handle}
             placeholder="06 - xxxxxxxx"
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent"
+            className={styles.field}
           />
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className={styles.fields}>
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="email" className="block text-sm font-semibold text-navy mb-1.5">
             E-mailadres
           </label>
           <input
             id="email" name="email" type="email"
             value={form.email} onChange={handle}
             placeholder="uw@email.nl"
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent"
+            className={styles.field}
           />
         </div>
         <div>
-          <label htmlFor="postcode" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="postcode" className="block text-sm font-semibold text-navy mb-1.5">
             Postcode
           </label>
           <input
             id="postcode" name="postcode" type="text"
             value={form.postcode} onChange={handle}
             placeholder="1234 AB"
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent"
+            className={styles.field}
           />
         </div>
       </div>
 
       {!dienst && (
         <div>
-          <label htmlFor="dienst" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="dienst" className="block text-sm font-semibold text-navy mb-1.5">
             Waarvoor wilt u een offerte?
           </label>
           <select
             id="dienst" name="dienst"
             value={form.dienst} onChange={handle}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent bg-white"
+            className={styles.field}
           >
             <option value="">Selecteer een dienst</option>
             <option value="dakwerk">Dakwerk</option>
@@ -144,14 +145,14 @@ export default function OfferteForm({ dienst }: Props) {
       )}
 
       <div>
-        <label htmlFor="omschrijving" className="block text-sm font-medium text-gray-700 mb-1">
-          Omschrijving van de werkzaamheden <span className="text-red-500">*</span>
+        <label htmlFor="omschrijving" className="block text-sm font-semibold text-navy mb-1.5">
+          Omschrijving van de werkzaamheden <span className="text-red-700">*</span>
         </label>
         <textarea
           id="omschrijving" name="omschrijving" required rows={4}
           value={form.omschrijving} onChange={handle}
           placeholder="Beschrijf kort wat er gedaan moet worden..."
-          className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1d6fe8] focus:border-transparent resize-none"
+          className={styles.field}
         />
       </div>
 
@@ -172,11 +173,11 @@ export default function OfferteForm({ dienst }: Props) {
       <button
         type="submit"
         disabled={sending}
-        className="w-full bg-[#1d6fe8] text-white font-semibold py-3.5 rounded-lg hover:bg-blue-600 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+        className={styles.submit}
       >
         {sending ? "Versturen..." : "Offerte aanvragen →"}
       </button>
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-slate-600 text-center leading-relaxed">
         Vrijblijvend · Geen verplichtingen · Reactie binnen 1 werkdag
       </p>
     </form>

@@ -9,9 +9,7 @@
 }
 .hero :where(button:not(:disabled)) { cursor: pointer; }
 .layout {
-  max-width: 1360px;
-  margin: auto;
-  padding: 32px min(5%, 68px);
+  padding-block: 32px;
   display: grid;
   align-content: center;
   row-gap: 20px;
@@ -262,9 +260,8 @@
 .services svg, .services a:hover { color: #1565dc; }
 
 @media (width < 900px) {
-  .layout { max-width: 680px; }
   .actions { grid-row: 2; }
-  .stage { grid-row: 3; }
+  .stage { grid-row: 3; max-width: 680px; justify-self: center; }
   .description { padding-right: 36px; }
   .controls { justify-content: flex-start; }
   .description { font-size: 15px; }
