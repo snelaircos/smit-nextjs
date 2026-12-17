@@ -62,6 +62,21 @@ Wil je een van deze dingen toch veranderen? Zet dat dan als voorstel in de PR-be
 - **Toegankelijk.** Zorg voor voldoende kleurcontrast, zichtbare focus-states en betekenisvolle `alt`-teksten. Respecteer `prefers-reduced-motion` bij animaties.
 - **Huidige kleuren als vertrekpunt.** Navy `#0f1f3d`, blauw `#1d6fe8` en groen `#22c55e` voor WhatsApp. Een nieuw palet mag, maar licht dat dan toe in de PR.
 
+## Wens van de opdrachtgever: de bus rijdt in beeld
+
+De bedrijfsbus is het herkenningspunt van SMIT en moet een hoofdrol krijgen in de hero van de homepage. De bus komt het beeld binnenrijden.
+
+- **Afbeelding:** gebruik `public/bus-smit.png`. Dat is een uitsnede van 2000×2000 px met een transparante achtergrond, waarin de neus van de bus naar links wijst. Laad hem via `next/image` met `priority` en passende `sizes`. Laat het origineel staan, want het is 1,9 MB.
+- **Richting:** de bus rijdt van rechts naar links, de kant op waar de neus wijst, en komt in de hero tot stilstand. **Spiegel de afbeelding nooit**: dan staan de belettering, het telefoonnummer en het kenteken in spiegelschrift.
+- **Gevoel van rijden:** de wielen kunnen niet draaien, want het is één foto. Teken ook geen losse wielen eroverheen. Laat het rijden voelen door:
+  - lichte vering: een kleine op-en-neerbeweging tijdens het rijden en een korte "inzak" bij het stoppen
+  - een zachte schaduw onder de bus die meebeweegt
+  - eventueel subtiele snelheidslijnen of een wegdek
+- **Eén keer inrijden bij het laden.** Daarna mag de bus hooguit heel subtiel stationair bewegen. Laat hem niet eindeloos heen en weer rijden.
+- **`prefers-reduced-motion`:** bij deze instelling staat de bus meteen stil op zijn plek, zonder animatie.
+- **Mobiel:** de bus is ook daar zichtbaar, maar mag de knoppen voor bellen, WhatsApp en offerte niet bedekken of naar beneden duwen.
+- **Techniek:** gebruik CSS-animaties of de Web Animations API. Een animatiebibliotheek mag alleen na overleg. De animatie mag geen layout shift (CLS) veroorzaken: reserveer de ruimte voor de bus vooraf.
+
 ## Controle vóór elke PR
 
 ```bash
