@@ -28,3 +28,9 @@ body {
   font-family: 'Inter', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Same edges as the 1360px header with 5% gutters. */
+.site-container {
+  width: min(90%, 1224px);
+  margin-inline: auto;
+}

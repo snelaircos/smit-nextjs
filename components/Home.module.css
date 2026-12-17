@@ -1,10 +1,9 @@
-/* Only imported by app/page.tsx. Shared FAQ and Footer stay unchanged on other routes. */
 .area, .directory {
   background: #f3f7fc;
   color: var(--navy);
 }
 .area { padding-block: clamp(52px, 6vw, 88px) 36px; }
-.region, .inner, .faq section > div, .footer footer > div:first-child, .footer footer > div:last-child > div {
+.region, .inner {
   width: min(90%, 1224px);
   margin: auto;
   padding-inline: 0;
@@ -82,13 +81,6 @@
 }
 .links a:hover { color: #155dc4; }
 .faq section { background: white; padding-block: clamp(52px, 6vw, 88px); }
-.faq section > div { display: grid; }
-.faq h2 + div { max-width: none; }
-.faq button { cursor: pointer; min-height: 64px; padding-inline: 18px; }
-.faq button:hover span, .faq button[aria-expanded=true] span { color: #155dc4; }
-.faq button:focus-visible { outline: 2px solid #1d6fe8; outline-offset: -3px; }
-.faq button + div { padding-inline: 18px; color: #415671; line-height: 1.7; }
-.faq h2 + div > div { border-color: #dce5f0; }
 .footer footer { border-top: 1px solid #ffffff25; }
 .footer footer > div:last-child > div { color: #bdcbe1; padding-bottom: 76px; }
 .footer h4, .footer footer a[href="/werkgebied"], .footer footer a[href="/over-ons"] span:last-child { color: #94ceff; }
@@ -98,7 +90,7 @@
   .places { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (width >= 960px) {
-  .region, .faq section > div { grid-template-columns: 37% 1fr; column-gap: 7%; }
+  .region { grid-template-columns: 37% 1fr; column-gap: 7%; }
   .intro { grid-row: span 2; }
   .region { grid-template-rows: 1fr auto; }
   .places { grid-template-columns: 1fr 1fr; }
@@ -109,8 +101,6 @@
   .location { transition: background-color .24s, color .24s; }
   .links svg { transition: transform .24s; }
   .links a:hover svg { transform: translateX(4px); }
-  .faq button + div { animation: answer .22s ease-out; }
   .photo img { transition: transform .7s; }
   .photo:hover img { transform: scale(1.055); }
 }
-@keyframes answer { from { opacity: .4; transform: translateY(-6px); } }
