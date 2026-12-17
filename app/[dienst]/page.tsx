@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import styles from "@/components/Subpage.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQ from "@/components/FAQ";
 import OfferteForm from "@/components/OfferteForm";
@@ -43,59 +45,57 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <main>
+      <main className="text-navy wrap-anywhere">
 
         {/* ── Hero ─────────────────────────────────────────────── */}
-        <section className="bg-[#0f1f3d] text-white py-14 lg:py-20">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[{ label: service.name }]} />
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-5 leading-tight max-w-3xl">
-              {service.h1}
-            </h1>
-            <p className="text-gray-300 text-lg max-w-2xl leading-relaxed mb-8">
-              {service.intro}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href={`/offerte/${dienst}`} className="inline-flex items-center gap-2 bg-[#1d6fe8] text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors text-sm">
-                Vrijblijvende offerte aanvragen →
-              </Link>
-              <a href="tel:0629528454" className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/20 transition-colors text-sm border border-white/20">
-                Bel direct: 06-29528454
-              </a>
-            </div>
-            {/* Trust bar */}
-            <div className="flex flex-wrap gap-5 mt-10 pt-8 border-t border-white/10 text-sm text-gray-400">
-              {service.trustReasons.slice(0, 3).map((r) => (
-                <div key={r} className="flex items-center gap-1.5">
-                  <svg className="w-4 h-4 text-green-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  {r}
-                </div>
-              ))}
-            </div>
+        <PageHero dienst={dienst}>
+          <Breadcrumbs items={[{ label: service.name }]} />
+          <h1>
+            {service.h1}
+          </h1>
+          <p>
+            {service.intro}
+          </p>
+          <div className={styles.actions}>
+            <Link href={`/offerte/${dienst}`}>
+              Vrijblijvende offerte aanvragen →
+            </Link>
+            <a href="tel:0629528454">
+              Bel direct: 06-29528454
+            </a>
           </div>
-        </section>
+          {/* Trust bar */}
+          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/20 pt-5 text-sm text-blue-100">
+            {service.trustReasons.slice(0, 3).map((r) => (
+              <div key={r} className="flex items-center gap-1.5">
+                <svg className="w-4 h-4 text-green-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                {r}
+              </div>
+            ))}
+          </div>
+        </PageHero>
 
         {/* ── Intro + Werkzaamheden sidebar ─────────────────────── */}
-        <section className="py-16 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-3 gap-12">
+        <section className={styles.content}>
+          <div className="site-container">
+            <div className={styles.columns}>
 
               {/* Main content */}
-              <div className="lg:col-span-2">
-                <p className="text-gray-700 leading-relaxed text-lg mb-10 border-l-4 border-[#1d6fe8] pl-5">
+              <div className={styles.article}>
+                <p className="max-w-[68ch] text-base sm:text-lg leading-relaxed text-slate-700 border-l-[3px] border-brand-blue pl-5">
                   {service.introExtended}
                 </p>
 
                 {/* Wanneer heeft u dit nodig */}
-                <div className="bg-[#f8faff] rounded-2xl p-7 border border-blue-100 mb-10">
-                  <h2 className="text-xl font-bold text-[#0f1f3d] mb-4">
+                <div className="bg-[#f3f7fc] rounded-[20px] p-5 sm:p-7">
+                  <h2>
                     {service.whenNeeded.title}
                   </h2>
-                  <ul className="space-y-2">
+                  <ul className={styles.checklist}>
                     {service.whenNeeded.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-gray-700">
+                      <li key={item}>
                         <svg className="w-4 h-4 text-[#1d6fe8] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
@@ -107,19 +107,19 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
 
                 {/* Content sections */}
                 {service.sections.map((s) => (
-                  <div key={s.h2} className="mb-8">
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#0f1f3d] mb-3">{s.h2}</h2>
-                    <p className="text-gray-600 leading-relaxed">{s.body}</p>
+                  <div key={s.h2}>
+                    <h2>{s.h2}</h2>
+                    <p>{s.body}</p>
                   </div>
                 ))}
               </div>
 
               {/* Sidebar */}
-              <aside className="space-y-5">
+              <aside className={styles.sidebar}>
                 {/* Snel contact */}
-                <div className="bg-[#0f1f3d] rounded-2xl p-6 text-white">
-                  <h3 className="font-bold text-base mb-1">Direct contact opnemen</h3>
-                  <p className="text-gray-400 text-sm mb-4">Snel antwoord of een afspraak inplannen?</p>
+                <div className={styles.callCard}>
+                  <h3>Direct contact opnemen</h3>
+                  <p className="text-slate-200 text-sm mb-4">Snel antwoord of een afspraak inplannen?</p>
                   <a href="tel:0629528454" className="flex items-center gap-2 font-bold text-lg hover:text-blue-300 transition-colors mb-3">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -134,16 +134,16 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
                     WhatsApp sturen
                   </a>
                   <div className="mt-5 pt-5 border-t border-white/10">
-                    <Link href={`/offerte/${dienst}`} className="block w-full text-center bg-[#1d6fe8] text-white font-semibold py-3 rounded-lg hover:bg-blue-600 transition-colors text-sm">
+                    <Link href={`/offerte/${dienst}`} className="inline-flex min-h-12 items-center justify-center rounded-[9px] bg-[#1966da] hover:bg-[#0c55bd] px-5 py-3 text-white font-semibold text-sm motion-safe:transition-colors w-full">
                       Offerte aanvragen →
                     </Link>
                   </div>
                 </div>
 
                 {/* Werkzaamheden */}
-                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                  <h3 className="font-bold text-[#0f1f3d] mb-4 text-sm uppercase tracking-wide">Werkzaamheden</h3>
-                  <ul className="space-y-2">
+                <div className={styles.towns}>
+                  <h3>Werkzaamheden</h3>
+                  <ul className="space-y-3">
                     {service.werkzaamheden.map((w) => (
                       <li key={w} className="flex items-start gap-2 text-sm text-gray-700">
                         <svg className="w-4 h-4 text-[#1d6fe8] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -156,14 +156,11 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
                 </div>
 
                 {/* Andere diensten */}
-                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                  <h3 className="font-semibold text-[#0f1f3d] text-sm uppercase tracking-wide mb-3">Meer diensten</h3>
-                  <div className="space-y-1.5">
+                <div className={styles.towns}>
+                  <h3>Meer diensten</h3>
+                  <div className={styles.links}>
                     {services.filter((s) => s.slug !== dienst).map((s) => (
-                      <Link key={s.slug} href={`/${s.slug}`} className="flex items-center gap-2 text-sm text-gray-600 hover:text-[#1d6fe8] transition-colors">
-                        <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
+                      <Link key={s.slug} href={`/${s.slug}`}>
                         {s.name}
                       </Link>
                     ))}
@@ -175,26 +172,26 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
         </section>
 
         {/* ── Werkwijze ─────────────────────────────────────────── */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <section className="py-12 lg:py-[clamp(52px,5vw,76px)] bg-[#f3f7fc] text-navy">
+          <div className="site-container">
+            <div className="grid gap-8 lg:grid-cols-2 lg:gap-[6%] items-start">
               <div>
-                <p className="text-[#1d6fe8] text-sm font-semibold uppercase tracking-widest mb-3">Werkwijze</p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#0f1f3d] mb-5">
+                <p className="text-[#155dc4] text-xs font-bold uppercase tracking-[.13em] mb-4 flex items-center gap-3 before:h-[3px] before:w-8 before:bg-current">Werkwijze</p>
+                <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5">
                   Zo werkt SMIT Installatie Techniek
                 </h2>
                 <p className="text-gray-600 leading-relaxed mb-8">
                   Geen verrassingen, geen vaag gedoe. Hieronder ziet u stap voor stap hoe wij te werk gaan bij {service.name.toLowerCase()}opdrachten.
                 </p>
-                <div className="space-y-5">
+                <div className="grid gap-6">
                   {service.werkwijze.map((step, i) => (
                     <div key={i} className="flex gap-4">
-                      <div className="w-8 h-8 rounded-full bg-[#1d6fe8] text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                      <div className="grid place-items-center shrink-0 size-9 bg-blue-100 rounded-full text-sm text-[#155dc4] font-bold">
                         {i + 1}
                       </div>
                       <div>
-                        <p className="font-semibold text-[#0f1f3d] text-sm">{step.stap.replace(/^\d+\.\s/, "")}</p>
-                        <p className="text-gray-600 text-sm mt-0.5 leading-relaxed">{step.body}</p>
+                        <p className="font-semibold text-lg leading-tight">{step.stap.replace(/^\d+\.\s/, "")}</p>
+                        <p className="mt-1 text-slate-600 leading-relaxed">{step.body}</p>
                       </div>
                     </div>
                   ))}
@@ -202,11 +199,11 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
               </div>
 
               {/* Offerte formulier */}
-              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-200">
-                <h3 className="text-xl font-bold text-[#0f1f3d] mb-2">
+              <div className="rounded-[20px] border border-[#dce5f0] bg-white p-5 sm:p-7 shadow-[0_8px_32px_#123c7209]">
+                <h3 className="text-[clamp(1.4rem,2vw,1.875rem)] font-bold leading-tight tracking-tight text-navy mb-4 text-balance">
                   Offerte aanvragen voor {service.name.toLowerCase()}
                 </h3>
-                <p className="text-gray-500 text-sm mb-6">Vrijblijvend · Reactie binnen 1 werkdag · Geen verplichtingen</p>
+                <p className="text-slate-600 text-sm mb-6">Vrijblijvend · Reactie binnen 1 werkdag · Geen verplichtingen</p>
                 <OfferteForm dienst={dienst} />
               </div>
             </div>
@@ -214,20 +211,20 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
         </section>
 
         {/* ── Waarom SMIT voor dit vakgebied ─────────────────────── */}
-        <section className="py-14 bg-[#0f1f3d] text-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-8">
+        <section className="bg-navy text-white py-14 sm:py-16">
+          <div className="site-container">
+            <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5 max-w-[28ch]">
               Waarom SMIT Installatie Techniek voor {service.name.toLowerCase()}?
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {service.trustReasons.map((r) => (
                 <div key={r} className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#1d6fe8]/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="size-9 bg-blue-400/20 rounded-full grid place-items-center shrink-0 [&_svg]:text-blue-300">
                     <svg className="w-4 h-4 text-[#1d6fe8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <p className="text-gray-300 text-sm leading-relaxed">{r}</p>
+                  <p className="text-blue-50 leading-relaxed self-center">{r}</p>
                 </div>
               ))}
             </div>
@@ -235,19 +232,19 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
         </section>
 
         {/* ── Situaties ─────────────────────────────────────────── */}
-        <section className="py-14 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-[#0f1f3d] mb-3">
+        <section className={styles.content}>
+          <div className="site-container">
+            <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5">
               Voor wie voeren wij {service.name.toLowerCase()} uit?
             </h2>
             <p className="text-gray-600 mb-7">We helpen uiteenlopende klanten in de regio:</p>
             <div className="grid sm:grid-cols-2 gap-3">
               {service.situaties.map((s) => (
-                <div key={s} className="flex items-start gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
+                <div key={s} className="flex items-start gap-3 bg-[#f3f7fc] rounded-2xl p-5">
                   <svg className="w-4 h-4 text-[#1d6fe8] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  <p className="text-sm text-gray-700">{s}</p>
+                  <p className="text-[15px] leading-relaxed text-slate-700">{s}</p>
                 </div>
               ))}
             </div>
@@ -255,18 +252,18 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
         </section>
 
         {/* ── Werkgebied — regio-links ──────────────────────────── */}
-        <section className="py-14 bg-gray-50">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-[#0f1f3d] mb-3">
+        <section className="py-12 lg:py-[clamp(52px,5vw,76px)] bg-[#f3f7fc] text-navy">
+          <div className="site-container">
+            <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5">
               {vakmanLabel(service.vakman)} in de regio
             </h2>
-            <p className="text-gray-600 mb-7 text-sm">
+            <p className="text-slate-600 mb-7 max-w-[70ch]">
               Wij zijn actief in Kortenhoef en de omliggende plaatsen in Het Gooi en omgeving. Selecteer uw woonplaats:
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {locations.map((loc) => (
                 <Link key={loc.slug} href={`/${dienst}/${loc.slug}`}
-                  className="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-[#1d6fe8] hover:text-white hover:border-[#1d6fe8] transition-all">
+                  className="flex items-center justify-between gap-2 min-h-12 bg-white border border-[#dce5f0] rounded-[10px] px-3 sm:px-4 py-3 text-sm font-semibold text-[#243f63] hover:bg-navy hover:text-white motion-safe:transition-colors after:size-1.5 after:rotate-45 after:border-t-2 after:border-r-2 after:shrink-0">
                   {vakmanLabel(service.vakman)} {loc.name}
                 </Link>
               ))}
@@ -278,15 +275,15 @@ export default async function DienstPage({ params }: { params: Promise<{ dienst:
         <FAQ items={service.faq} title={`Veelgestelde vragen over ${service.name.toLowerCase()}`} />
 
         {/* ── Bottom CTA ────────────────────────────────────────── */}
-        <section className="py-14 bg-gradient-to-br from-[#1d6fe8] to-[#0f1f3d] text-white text-center">
-          <div className="max-w-xl mx-auto px-4">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+        <section className="bg-gradient-to-br from-[#165ab9] to-navy text-center text-white py-14 sm:py-20">
+          <div className="site-container max-w-[680px]">
+            <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5">
               Klaar voor een vrijblijvende offerte?
             </h2>
             <p className="text-blue-100 mb-8 leading-relaxed">
               Neem contact op of vraag direct online een offerte aan. Kevin reageert snel en geeft u een eerlijke prijs.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex justify-center flex-wrap gap-3">
               <Link href={`/offerte/${dienst}`} className="inline-flex items-center gap-2 bg-white text-[#0f1f3d] font-semibold px-6 py-3.5 rounded-lg hover:bg-gray-100 transition-colors text-sm">
                 Offerte aanvragen →
               </Link>
