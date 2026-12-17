@@ -9,19 +9,42 @@ jobs:
   deploy:
     name: Build & Deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
+    # De verbinding van GitHub naar de VPS valt soms weg ("dial tcp :22: i/o timeout",
+    # 3 van de 7 runs op 17 dec 2026). Daarom: lukt poging 1 niet, dan na 60 s een tweede poging.
     steps:
-      - name: Deploy via SSH
+      - name: Deploy via SSH (poging 1)
+        id: poging1
+        continue-on-error: true
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_KEY }}
           port: ${{ secrets.DEPLOY_PORT || 22 }}
+          timeout: 60s
           script: |
             set -e
             # De site draait onder gebruiker smitsite (eigen PM2). Als root deployen
             # faalt op "dubious ownership" in git, dus: rechten goedzetten en als smitsite draaien.
+            chown -R smitsite:smitsite /var/www/smit-site
+            sudo -u smitsite -H bash -lc 'cd /var/www/smit-site && bash scripts/deploy-vps.sh'
+
+      - name: Even wachten voor tweede poging
+        if: steps.poging1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy via SSH (poging 2)
+        if: steps.poging1.outcome == 'failure'
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || 22 }}
+          timeout: 60s
+          script: |
+            set -e
             chown -R smitsite:smitsite /var/www/smit-site
             sudo -u smitsite -H bash -lc 'cd /var/www/smit-site && bash scripts/deploy-vps.sh'
