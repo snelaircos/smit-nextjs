@@ -1,24 +1,17 @@
+// Alleen echte reviews, letterlijk overgenomen van het Google Bedrijfsprofiel (beide 5/5).
 const reviews = [
   {
     quote:
-      "SMIT heeft onze badkamer fantastisch gerenoveerd. De communicatie verliep soepel en het eindresultaat is prachtig. Echt een vakman die alle moeite doet!",
-    name: "Jan de Vries",
-    location: "Kortenhoef",
+      "Zeer tevreden! Super snelle, prettige en nette service na melding van een verstopte afvoer. Echt een aanrader!",
+    name: "Vanessa van der Zwan",
+    source: "Google-review",
+    initials: "V",
+  },
+  {
+    quote: "Super service, erg snel en professioneel!!",
+    name: "Jamie-Lee van Piggelen",
+    source: "Google-review",
     initials: "J",
-  },
-  {
-    quote:
-      "Midden in de nacht een lekkage aan het dak. Binnen no-time was hij ter plaatse en de reparatie was snel en professioneel uitgevoerd. Ontzettend dankbaar.",
-    name: "Saskia Bakker",
-    location: "Loosdrecht",
-    initials: "S",
-  },
-  {
-    quote:
-      "Nieuwe CV-ketel laten plaatsen. Alles netjes achtergelaten, duidelijke uitleg gekregen over de werking en een eerlijke prijs. Aanrader!",
-    name: "Peter van den Berg",
-    location: "Hilversum",
-    initials: "P",
   },
 ];
 
@@ -47,12 +40,12 @@ export default function Testimonials() {
             Wat Onze Klanten Zeggen
           </h2>
           <p className="text-gray-500 text-lg">
-            Meer dan 150+ tevreden klanten in de regio gingen u al voor.
+            Wat klanten over SMIT schrijven op Google.
           </p>
         </div>
 
         {/* Reviews grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {reviews.map((review) => (
             <div
               key={review.name}
@@ -69,7 +62,7 @@ export default function Testimonials() {
                 </div>
                 <div>
                   <p className="font-semibold text-[#0f1f3d] text-sm">{review.name}</p>
-                  <p className="text-gray-400 text-xs">{review.location}</p>
+                  <p className="text-gray-400 text-xs">{review.source}</p>
                 </div>
               </div>
             </div>
