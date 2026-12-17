@@ -44,7 +44,7 @@ export default function Hero() {
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-4">
               <a
-                href="#contact"
+                href="/offerte"
                 className="inline-flex items-center gap-2 bg-[#1d6fe8] text-white font-semibold px-6 py-3.5 rounded-lg hover:bg-blue-600 transition-colors text-sm"
               >
                 Offerte aanvragen
