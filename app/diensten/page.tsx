@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import styles from "@/components/Subpage.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { services, vakmanLabel } from "@/lib/data/services";
 import { localBusiness, breadcrumbSchema } from "@/lib/structured-data";
@@ -35,36 +37,34 @@ export default function DienstenPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <main>
-        <section className="bg-[#0f1f3d] text-white py-14 lg:py-20">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[{ label: "Diensten" }]} />
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-5 leading-tight">
-              Onze diensten in &apos;t Gooi en omgeving
-            </h1>
-            <p className="text-gray-300 text-lg max-w-2xl leading-relaxed">
-              Loodgieter, dakdekker, zinkwerker, cv-monteur en gasinstallateur in één: Kevin Smit uit Kortenhoef
-              voert al het werk zelf uit. Kies hieronder de dienst die u nodig heeft, of bel direct 06-29528454.
-            </p>
-          </div>
-        </section>
+      <main className="text-navy wrap-anywhere">
+        <PageHero>
+          <Breadcrumbs items={[{ label: "Diensten" }]} />
+          <h1>
+            Onze diensten in &apos;t Gooi en omgeving
+          </h1>
+          <p>
+            Loodgieter, dakdekker, zinkwerker, cv-monteur en gasinstallateur in één: Kevin Smit uit Kortenhoef
+            voert al het werk zelf uit. Kies hieronder de dienst die u nodig heeft, of bel direct 06-29528454.
+          </p>
+        </PageHero>
 
-        <section className="py-16 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-2 gap-6">
+        <section className="py-12 lg:py-[clamp(52px,5vw,76px)] bg-[#f3f7fc] text-navy">
+          <div className="site-container">
+            <div className="grid lg:grid-cols-2 gap-6">
               {services.map((s) => (
-                <article key={s.slug} className="bg-white border border-gray-200 rounded-2xl p-7 hover:shadow-md hover:border-[#1d6fe8]/40 transition-all flex flex-col">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-[#0f1f3d]/5 rounded-xl flex items-center justify-center text-2xl shrink-0">{s.icon}</div>
+                <article key={s.slug} className="rounded-[20px] border border-[#dce5f0] bg-white p-5 sm:p-7 shadow-[0_8px_32px_#123c7209] flex flex-col hover:border-blue-300 motion-safe:transition-colors">
+                  <div className="flex items-start gap-3 mb-5">
+                    <div className="size-12 flex items-center justify-center text-2xl bg-blue-50 rounded-xl shrink-0">{s.icon}</div>
                     <div>
-                      <h2 className="text-xl font-bold text-[#0f1f3d]">
+                      <h2 className="text-2xl font-bold tracking-tight">
                         <Link href={`/${s.slug}`} className="hover:text-[#1d6fe8] transition-colors">{s.name}</Link>
                       </h2>
-                      <p className="text-sm text-gray-500">{vakmanLabel(s.vakman)} · {s.tagline}</p>
+                      <p className="text-slate-600 text-sm mt-1">{vakmanLabel(s.vakman)} · {s.tagline}</p>
                     </div>
                   </div>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4">{s.intro}</p>
-                  <ul className="grid sm:grid-cols-2 gap-1.5 mb-6">
+                  <p className="text-slate-600 leading-relaxed mb-5">{s.intro}</p>
+                  <ul className="grid sm:grid-cols-2 gap-3 mb-7 border-t border-slate-200 pt-5">
                     {s.werkzaamheden.slice(0, 6).map((w) => (
                       <li key={w} className="flex items-start gap-2 text-sm text-gray-700">
                         <svg className="w-4 h-4 text-[#1d6fe8] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -74,11 +74,11 @@ export default function DienstenPage() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto flex flex-wrap gap-3">
-                    <Link href={`/${s.slug}`} className="inline-flex items-center gap-2 bg-[#0f1f3d] text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-[#1a2f5a] transition-colors text-sm">
+                  <div className="mt-auto grid sm:flex sm:flex-wrap gap-3">
+                    <Link href={`/${s.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-[9px] bg-[#1966da] hover:bg-[#0c55bd] px-5 py-3 text-white font-semibold text-sm motion-safe:transition-colors">
                       Meer over {s.name.toLowerCase()} →
                     </Link>
-                    <Link href={`/offerte/${s.slug}`} className="inline-flex items-center gap-2 bg-gray-100 text-[#0f1f3d] font-semibold px-4 py-2.5 rounded-lg hover:bg-gray-200 transition-colors text-sm">
+                    <Link href={`/offerte/${s.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-[9px] border border-slate-300 px-4 py-3 text-sm font-semibold hover:bg-blue-50">
                       Offerte aanvragen
                     </Link>
                   </div>
@@ -88,16 +88,16 @@ export default function DienstenPage() {
           </div>
         </section>
 
-        <section className="py-12 bg-gray-50">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl font-bold text-[#0f1f3d] mb-2">Loodgieter, dakdekker en cv-monteur per plaats</h2>
-            <p className="text-gray-600 text-sm mb-6">
+        <section className={styles.more}>
+          <div className="site-container">
+            <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5">Loodgieter, dakdekker en cv-monteur per plaats</h2>
+            <p className="text-slate-600 mb-6 max-w-[70ch]">
               Vanuit Kortenhoef is Kevin snel ter plaatse in heel &apos;t Gooi. Bekijk de pagina van uw woonplaats of het{" "}
-              <Link href="/werkgebied" className="text-[#1d6fe8] font-semibold hover:underline">volledige werkgebied</Link>.
+              <Link href="/werkgebied" className="inline-flex items-center gap-2 font-semibold text-[#155dc4] hover:underline underline-offset-4">volledige werkgebied</Link>.
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {perPlaats.map((l) => (
-                <Link key={l.href} href={l.href} className="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-700 hover:text-[#1d6fe8] hover:border-[#1d6fe8] transition-all">
+                <Link key={l.href} href={l.href} className="flex items-center justify-between gap-2 min-h-12 bg-white border border-[#dce5f0] rounded-[10px] px-3 sm:px-4 py-3 text-sm font-semibold text-[#243f63] hover:bg-navy hover:text-white motion-safe:transition-colors after:size-1.5 after:rotate-45 after:border-t-2 after:border-r-2 after:shrink-0">
                   {l.label}
                 </Link>
               ))}
