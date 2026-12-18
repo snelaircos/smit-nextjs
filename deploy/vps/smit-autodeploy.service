@@ -1,0 +1,15 @@
+[Unit]
+Description=SMIT website: nieuwe commit van GitHub ophalen en deployen
+After=network-online.target pm2-smitsite.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=smitsite
+Group=smitsite
+StateDirectory=smit-autodeploy
+Environment=PM2_HOME=/home/smitsite/.pm2
+EnvironmentFile=-/etc/default/smit-autodeploy
+ExecStart=/bin/bash -lc /usr/local/lib/smit/smit-autodeploy.sh
+TimeoutStartSec=40min
+Nice=5

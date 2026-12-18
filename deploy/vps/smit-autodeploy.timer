@@ -1,0 +1,9 @@
+[Unit]
+Description=SMIT website: elke minuut kijken of er een nieuwe versie is
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
