@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import styles from "@/components/Subpage.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQ from "@/components/FAQ";
 import OfferteForm from "@/components/OfferteForm";
@@ -58,85 +60,85 @@ export default function KortenhoefPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <main>
+      <main className="text-navy wrap-anywhere">
 
         {/* ── Hero ─────────────────────────────────────────────── */}
-        <section className="bg-[#0f1f3d] text-white py-14 lg:py-20">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[{ label: "Werkgebied", href: "/werkgebied" }, { label: "Kortenhoef" }]} />
-            <div className="inline-flex items-center gap-2 bg-[#1d6fe8]/20 text-blue-300 text-xs font-semibold px-4 py-2 rounded-full mt-4 mb-5 uppercase tracking-wider">
+        <PageHero>
+          <Breadcrumbs items={[{ label: "Werkgebied", href: "/werkgebied" }, { label: "Kortenhoef" }]} />
+          <div>
+            <div className="inline-flex items-center gap-2 bg-blue-500/20 text-blue-200 text-xs font-semibold px-3 py-2 rounded-full mb-4 uppercase tracking-wider">
               <span className="w-1.5 h-1.5 bg-blue-400 rounded-full" />
               Gevestigd in Kortenhoef
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-5 leading-tight max-w-3xl">
+            <h1>
               Uw installateur in Kortenhoef
             </h1>
-            <p className="text-gray-300 text-lg max-w-2xl leading-relaxed mb-8">
-              SMIT Installatie Techniek is gevestigd in Kortenhoef. Kevin Smit kent het dorp op zijn duimpje — de woningtypen, de lokale installaties en de mensen. Als u belt, staat er geen callcenter klaar maar de vakman zelf.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/offerte" className="inline-flex items-center gap-2 bg-[#1d6fe8] text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors text-sm">
-                Vrijblijvende offerte →
-              </Link>
-              <a href="tel:0629528454" className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/20 transition-colors text-sm border border-white/20">
-                Bel 06-29528454
-              </a>
-            </div>
           </div>
-        </section>
+          <p>
+            SMIT Installatie Techniek is gevestigd in Kortenhoef. Kevin Smit kent het dorp op zijn duimpje — de woningtypen, de lokale installaties en de mensen. Als u belt, staat er geen callcenter klaar maar de vakman zelf.
+          </p>
+          <div className={styles.actions}>
+            <Link href="/offerte">
+              Vrijblijvende offerte →
+            </Link>
+            <a href="tel:0629528454">
+              Bel 06-29528454
+            </a>
+          </div>
+        </PageHero>
 
         {/* ── Lokale expertise ──────────────────────────────────── */}
-        <section className="py-16 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-3 gap-12">
-              <div className="lg:col-span-2 space-y-8">
+        <section className={styles.content}>
+          <div className="site-container">
+            <div className={styles.columns}>
+              <div className={styles.article}>
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#0f1f3d] mb-5">
+                  <h2>
                     Een vakman uit Kortenhoef zelf
                   </h2>
-                  <p className="text-gray-700 leading-relaxed text-lg border-l-4 border-[#1d6fe8] pl-5 mb-6">
+                  <p className="mb-4">
                     Kortenhoef heeft veel woningen gebouwd in de jaren &apos;50 tot &apos;80. Typische bouw met rijtjeshuizen, vrijstaande woningen en bungalows — elk met hun eigen installaties, dakconstructies en sanitairsituaties. Kevin Smit werkt al jaren in en rondom Kortenhoef en kent deze woningen door en door.
                   </p>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p>
                     Dat maakt een verschil. Een dakdekker die uw woningtype al tientallen keren heeft gezien, loopt niet tegen verrassingen aan. Een loodgieter die het lokale leidingwerk kent, diagnosticeert sneller en werkt efficiënter. SMIT Installatie Techniek combineert lokale kennis met gecertificeerd vakmanschap.
                   </p>
                 </div>
 
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#0f1f3d] mb-4">
+                  <h2>
                     Alle installatieproblemen in Kortenhoef — wij lossen ze op
                   </h2>
-                  <p className="text-gray-600 leading-relaxed mb-5">
+                  <p className="mb-5">
                     Of het nu gaat om een lekkend dak na een hevige regenbui, een defecte cv-ketel in de winter, een druppelende kraan die u al maanden hindert of een badkamer die aan renovatie toe is — SMIT Installatie Techniek is uw eerste aanspreekpunt in Kortenhoef voor alles op het gebied van installatie en dakwerk.
                   </p>
-                  <div className="bg-blue-50 rounded-xl p-5 border border-blue-100">
-                    <p className="text-sm font-semibold text-[#0f1f3d] mb-2">Snel ter plaatse, ook bij spoed</p>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                  <div className="bg-[#f3f7fc] rounded-2xl p-6">
+                    <p className="font-bold mb-2">Snel ter plaatse, ook bij spoed</p>
+                    <p className="text-slate-600 leading-relaxed text-[15px]">
                       Vanuit Kortenhoef zijn we er in geen tijd. Bij spoedgevallen zoals een gaslek, ernstige lekkage of uitgevallen verwarming zijn we doorgaans dezelfde dag bij u.
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#0f1f3d] mb-4">
+                  <h2>
                     Eerlijk, transparant en zonder verborgen kosten
                   </h2>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p>
                     Kevin Smit geeft altijd een duidelijke offerte vooraf. U weet wat het kost voordat we beginnen — geen verrassingen achteraf. Als reparatie zinvoller is dan vervanging, zeggen we dat eerlijk. Als iets toch complexer blijkt, overleggen we altijd eerst met u. Zo blijft u in controle.
                   </p>
                 </div>
               </div>
 
               {/* Sidebar */}
-              <aside className="space-y-5">
-                <div className="bg-[#0f1f3d] rounded-2xl p-6 text-white">
-                  <h3 className="font-bold text-base mb-1">Offerte aanvragen</h3>
-                  <p className="text-gray-400 text-sm mb-4">Vrijblijvend, reactie binnen 1 werkdag.</p>
+              <aside className={styles.sidebar}>
+                <div className={styles.formCard}>
+                  <h3>Offerte aanvragen</h3>
+                  <p className="text-sm text-slate-600 mb-5">Vrijblijvend, reactie binnen 1 werkdag.</p>
                   <OfferteForm />
                 </div>
 
-                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                  <h3 className="font-semibold text-[#0f1f3d] text-sm mb-4 uppercase tracking-wide">Contactgegevens</h3>
+                <div className={styles.towns}>
+                  <h3>Contactgegevens</h3>
                   <ul className="space-y-3 text-sm">
                     <li>
                       <a href="tel:0629528454" className="flex items-center gap-2 text-gray-700 hover:text-[#1d6fe8] transition-colors font-medium">
@@ -169,13 +171,13 @@ export default function KortenhoefPage() {
         </section>
 
         {/* ── Diensten in Kortenhoef ────────────────────────────── */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[#1d6fe8] text-sm font-semibold uppercase tracking-widest mb-3">Vakgebieden</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0f1f3d] mb-3">
+        <section className="py-12 lg:py-[clamp(52px,5vw,76px)] bg-[#f3f7fc] text-navy">
+          <div className="site-container">
+            <p className="text-[#155dc4] text-xs font-bold uppercase tracking-[.13em] mb-4 flex items-center gap-3 before:h-[3px] before:w-8 before:bg-current">Vakgebieden</p>
+            <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5">
               Onze diensten in Kortenhoef
             </h2>
-            <p className="text-gray-600 mb-10 max-w-2xl">
+            <p className="text-slate-600 max-w-[70ch] mb-8">
               SMIT Installatie Techniek voert alle onderstaande diensten uit in Kortenhoef. Klik op een vakgebied voor meer informatie en een offerte.
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -183,14 +185,14 @@ export default function KortenhoefPage() {
                 <Link
                   key={s.slug}
                   href={`/${s.slug}/kortenhoef`}
-                  className="group bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-[#1d6fe8]/40 transition-all"
+                  className="group flex flex-col rounded-[20px] border border-[#dce5f0] bg-white p-5 sm:p-7 shadow-[0_8px_32px_#123c7209] hover:border-blue-300 hover:shadow-lg motion-safe:transition motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                 >
-                  <div className="text-3xl mb-4">{s.icon}</div>
-                  <h3 className="font-bold text-[#0f1f3d] mb-2 group-hover:text-[#1d6fe8] transition-colors">
+                  <div className="size-12 flex items-center justify-center text-2xl bg-blue-50 rounded-xl shrink-0 mb-5">{s.icon}</div>
+                  <h3 className="font-bold text-[1.35rem] leading-tight tracking-tight mb-3 group-hover:text-[#155dc4]">
                     {s.name} in Kortenhoef
                   </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-4">{s.intro}</p>
-                  <span className="inline-flex items-center gap-1 text-[#1d6fe8] text-xs font-semibold">
+                  <p className="text-slate-600 leading-relaxed text-[15px]">{s.intro}</p>
+                  <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm text-[#155dc4] font-semibold">
                     Meer informatie
                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -203,15 +205,15 @@ export default function KortenhoefPage() {
         </section>
 
         {/* ── Werkgebied rondom Kortenhoef ──────────────────────── */}
-        <section className="py-14 bg-white">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl font-bold text-[#0f1f3d] mb-3">
+        <section className={styles.content}>
+          <div className="site-container">
+            <h2 className="text-[clamp(1.4rem,2vw,1.875rem)] font-bold leading-tight tracking-tight text-navy mb-4 text-balance">
               Ook actief in de omgeving van Kortenhoef
             </h2>
-            <p className="text-gray-600 text-sm mb-7">
+            <p className="text-slate-600 mb-7">
               Naast Kortenhoef werken we in heel de regio. Bekijk de informatie per plaatsnaam:
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className={styles.links}>
               {[
                 { slug: "hilversum", name: "Hilversum" },
                 { slug: "loosdrecht", name: "Loosdrecht" },
@@ -226,12 +228,11 @@ export default function KortenhoefPage() {
                 <Link
                   key={loc.slug}
                   href={`/werkgebied/${loc.slug}`}
-                  className="bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-[#0f1f3d] hover:text-white hover:border-[#0f1f3d] transition-all"
                 >
                   {loc.name}
                 </Link>
               ))}
-              <Link href="/werkgebied" className="bg-[#1d6fe8] text-white border border-[#1d6fe8] rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-blue-600 transition-all">
+              <Link href="/werkgebied" className={styles.all}>
                 Alle werkgebieden →
               </Link>
             </div>
@@ -242,15 +243,15 @@ export default function KortenhoefPage() {
         <FAQ items={faq} title="Veelgestelde vragen over SMIT in Kortenhoef" />
 
         {/* ── CTA ───────────────────────────────────────────────── */}
-        <section className="py-14 bg-gradient-to-br from-[#1d6fe8] to-[#0f1f3d] text-white text-center">
-          <div className="max-w-xl mx-auto px-4">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+        <section className="bg-gradient-to-br from-[#165ab9] to-navy text-center text-white py-14 sm:py-20">
+          <div className="site-container max-w-[660px]">
+            <h2 className="text-[clamp(1.7rem,2.7vw,2.5rem)] font-bold leading-[1.13] tracking-[-0.04em] text-balance mb-5">
               Klaar voor een vrijblijvende offerte in Kortenhoef?
             </h2>
             <p className="text-blue-100 mb-8">
               Bel Kevin direct of vraag online een offerte aan. Reactie dezelfde of volgende werkdag.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-3">
               <a href="tel:0629528454" className="inline-flex items-center gap-2 bg-white text-[#0f1f3d] font-semibold px-6 py-3.5 rounded-lg hover:bg-gray-100 transition-colors text-sm">
                 Bel direct: 06-29528454
               </a>
