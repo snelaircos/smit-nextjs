@@ -11,30 +11,30 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const sectionHeading = "text-2xl font-bold text-[#0f1f3d] mt-10 mb-4";
-const paragraph = "text-gray-700 leading-relaxed mb-4";
-const list = "list-disc pl-6 space-y-2 text-gray-700 mb-4";
+const sectionHeading = "text-[1.4rem] sm:text-[1.65rem] font-bold tracking-tight leading-tight text-navy mt-11 mb-4 text-balance";
+const paragraph = "text-slate-700 mb-5";
+const list = "list-disc pl-5 sm:pl-6 space-y-2.5 text-slate-700 mb-5 marker:text-brand-blue";
 const strong = "font-semibold text-[#0f1f3d]";
-const link = "text-[#1d6fe8] hover:underline";
+const link = "text-blue-700 underline underline-offset-4 hover:text-navy";
 
 export default function PrivacyPage() {
   return (
     <>
       <Header />
       <main>
-        <section className="bg-[#0f1f3d] text-white py-14 lg:py-20">
-          <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="bg-navy text-white pt-6 pb-10 sm:pt-10 sm:pb-16">
+          <div className="site-container">
             <Breadcrumbs items={[{ label: "Privacyverklaring" }]} />
-            <h1 className="text-3xl sm:text-4xl font-bold mt-4 mb-5">Privacyverklaring</h1>
-            <p className="text-gray-300 text-lg leading-relaxed">
+            <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.045em] text-balance wrap-anywhere mt-4 mb-5">Privacyverklaring</h1>
+            <p className="max-w-[65ch] text-blue-100 text-base sm:text-lg leading-relaxed">
               Hoe SMIT Installatie Techniek omgaat met uw persoonsgegevens, conform de AVG (GDPR).
             </p>
           </div>
         </section>
 
-        <section className="py-16 bg-white">
-          <article className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-sm text-gray-500 mb-8">Laatst bijgewerkt: 12 april 2026</p>
+        <section className="site-container pt-10 sm:pt-14 pb-24">
+          <article className="max-w-[70ch] text-base sm:text-[17px] leading-[1.75] wrap-anywhere">
+            <p className="text-sm font-medium text-slate-600 mb-8">Laatst bijgewerkt: 12 april 2026</p>
 
             <h2 className={sectionHeading}>1. Inleiding</h2>
             <p className={paragraph}>
