@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HeroVisual from "./HeroVisual";
 
 export default function Hero() {
@@ -43,7 +44,7 @@ export default function Hero() {
 
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-4">
-              <a
+              <Link
                 href="/offerte"
                 className="inline-flex items-center gap-2 bg-[#1d6fe8] text-white font-semibold px-6 py-3.5 rounded-lg hover:bg-blue-600 transition-colors text-sm"
               >
@@ -51,7 +52,7 @@ export default function Hero() {
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-              </a>
+              </Link>
               <a
                 href="tel:0629528454"
                 className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-6 py-3.5 rounded-lg hover:bg-white/20 transition-colors text-sm border border-white/20"
