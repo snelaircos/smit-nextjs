@@ -6,7 +6,6 @@ De VPS haalt zelf nieuwe versies op. GitHub hoeft niet meer via SSH in te loggen
 | Branch   | Omgeving | Map op de VPS        | Script                   | Poort |
 |----------|----------|----------------------|--------------------------|-------|
 | `master` | live     | `/var/www/smit-site` | `scripts/deploy-vps.sh`  | 3001  |
-| `demo`   | demo     | `/var/www/smit-demo` | `scripts/deploy-demo.sh` | 3011  |
 
 ## Hoe het werkt
 
@@ -19,8 +18,8 @@ Die draait `/usr/local/lib/smit/smit-autodeploy.sh`:
 4. Gelukt: commit opslaan als online. Mislukt: nog 2 pogingen met 10 minuten ertussen,
    daarna wachten op een nieuwe commit.
 
-Er draait nooit meer dan één build tegelijk (`flock`). IndexNow gaat alleen mee bij live
-(dat zit in `deploy-vps.sh`, niet in `deploy-demo.sh`).
+Er draait nooit meer dan één build tegelijk (`flock`). Na de deploy meldt `deploy-vps.sh` de
+pagina's bij IndexNow en warmt het de afbeeldingscache op.
 
 ## Status bekijken (als root op de VPS)
 
@@ -37,14 +36,14 @@ systemctl start smit-autodeploy.service                                         
 sudo -u smitsite -H bash -lc '/usr/local/lib/smit/smit-autodeploy.sh --force live'   # live opnieuw bouwen
 ```
 
-Op GitHub kan het ook: Actions → "Deploy naar VPS (handmatig)" of "Deploy demo (handmatig)" → Run workflow.
+Op GitHub kan het ook: Actions → "Deploy naar VPS (handmatig)" → Run workflow.
 
 ## Installeren of bijwerken
 
 Na een wijziging in deze map, als root:
 
 ```bash
-bash /var/www/smit-site/deploy/vps/install.sh "live demo"
+bash /var/www/smit-site/deploy/vps/install.sh live
 ```
 
 ## Terug naar de oude manier
@@ -53,4 +52,4 @@ bash /var/www/smit-site/deploy/vps/install.sh "live demo"
 systemctl disable --now smit-autodeploy.timer
 ```
 
-Zet daarna in `.github/workflows/deploy.yml` en `deploy-demo.yml` weer `on: push` aan.
+Zet daarna in `.github/workflows/deploy.yml` weer `on: push` aan.

@@ -4,7 +4,6 @@
 #
 # Kijkt of er op GitHub een nieuwe commit staat en deployt die dan:
 #   live → branch master → /var/www/smit-site → scripts/deploy-vps.sh  (poort 3001)
-#   demo → branch demo   → /var/www/smit-demo → scripts/deploy-demo.sh (poort 3011)
 #
 # Vervangt de deploy via SSH vanuit GitHub Actions, die regelmatig vastliep op
 # "dial tcp :22: i/o timeout". De VPS haalt nu zelf op; er hoeft niets naar binnen.
@@ -20,7 +19,7 @@
 set -uo pipefail
 
 STATE_DIR="${STATE_DIRECTORY:-/var/lib/smit-autodeploy}"
-TARGETS="${SMIT_TARGETS:-live demo}"
+TARGETS="${SMIT_TARGETS:-live}"
 MAX_ATTEMPTS=3      # zo vaak proberen we dezelfde mislukte commit opnieuw
 RETRY_AFTER=600     # seconden tussen die pogingen
 DRY_RUN="${DRY_RUN:-0}"
@@ -28,7 +27,7 @@ DRY_RUN="${DRY_RUN:-0}"
 FORCE=0
 if [ "${1:-}" = "--force" ]; then
   FORCE=1
-  TARGETS="${2:?Geef een doel op: live of demo}"
+  TARGETS="${2:?Geef een doel op: live}"
 fi
 
 log()     { echo "[smit-autodeploy] $*"; }
@@ -40,7 +39,7 @@ if [ "$(id -un)" != "smitsite" ]; then
 fi
 mkdir -p "$STATE_DIR"
 
-# Nooit twee builds tegelijk (ook niet live + demo, of timer + handmatig).
+# Nooit twee builds tegelijk (ook niet timer + handmatig).
 exec 9>"$STATE_DIR/deploy.lock"
 if ! flock -n 9; then
   log "Er loopt al een deploy; volgende ronde verder."
@@ -50,7 +49,6 @@ fi
 target_conf() {
   case "$1" in
     live) DIR=/var/www/smit-site; BRANCH=master; SCRIPT=scripts/deploy-vps.sh;  PORT=3001 ;;
-    demo) DIR=/var/www/smit-demo; BRANCH=demo;   SCRIPT=scripts/deploy-demo.sh; PORT=3011 ;;
     *)    log "Onbekend doel: $1"; return 1 ;;
   esac
 }

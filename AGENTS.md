@@ -4,9 +4,9 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# Redesign (branch `demo`)
+# Werken aan deze repo (ChatGPT en andere AI's)
 
-Werk je aan de nieuwe opmaak? Lees eerst `REDESIGN-BRIEF.md`. Kort:
-- `master` = live site, elke push gaat direct live. Nooit op `master` werken of er een PR naartoe openen.
-- Werk op een eigen branch vanaf `demo` en open de pull request naar `demo`.
-- Alleen opmaak aanpassen (components, globals.css, className/JSX). URL's, teksten, metadata, JSON-LD, `lib/`, `app/api/` en deploy-bestanden blijven ongewijzigd.
+- `master` = de live website. Elke push naar `master` staat binnen een paar minuten live.
+- Push nooit direct naar `master` en merge nooit zelf. Werk op een eigen branch en open een pull request naar `master`; Claude controleert de PR en merget hem.
+- Wijzig URL's, metadata, JSON-LD, `lib/`, `app/api/`, `public/` en deploy-bestanden (`scripts/`, `deploy/`, `.github/`, `ecosystem.config.cjs`) alleen als dat in de opdracht staat.
+- Voeg nooit verzonnen reviews, aantallen of claims toe.
