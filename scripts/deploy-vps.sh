@@ -43,25 +43,25 @@ fi
 cd "$APP_DIR"
 
 # ── Stap 1: Git pull ──────────────────────────────────────────────────────────
-log "Stap 1/4 — Code ophalen van GitHub ($BRANCH)..."
+log "Stap 1/6 — Code ophalen van GitHub ($BRANCH)..."
 git fetch origin
 git reset --hard origin/$BRANCH
 log "Git pull geslaagd."
 
 # ── Stap 2: Dependencies installeren ─────────────────────────────────────────
-log "Stap 2/4 — Dependencies installeren..."
+log "Stap 2/6 — Dependencies installeren..."
 rm -rf node_modules
 npm ci
 log "npm install geslaagd."
 
 # ── Stap 3: Build ─────────────────────────────────────────────────────────────
-log "Stap 3/4 — Next.js build starten..."
+log "Stap 3/6 — Next.js build starten..."
 rm -rf .next
 npm run build
 log "Build geslaagd."
 
 # ── Stap 4: PM2 starten of herstarten ────────────────────────────────────────
-log "Stap 4/5 — PM2 herstarten..."
+log "Stap 4/6 — PM2 herstarten..."
 
 if pm2 describe "$APP_NAME" > /dev/null 2>&1; then
   pm2 reload "$APP_NAME" --update-env
@@ -73,9 +73,29 @@ else
 fi
 
 # ── Stap 5: IndexNow notificeren ─────────────────────────────────────────────
-log "Stap 5/5 — IndexNow notificeren (Bing/Yandex)..."
+log "Stap 5/6 — IndexNow notificeren (Bing/Yandex)..."
 sleep 3  # wacht even tot PM2 up is
 bash scripts/indexnow.sh || warn "IndexNow faalde (niet kritisch)."
+
+# ── Stap 6: Afbeeldingscache opwarmen ────────────────────────────────────────
+# Elke deploy leegt .next (en dus de cache van /_next/image). Vooraf alle foto's in
+# alle breedtes laten maken, zodat de eerste bezoeker niet hoeft te wachten. Direct
+# via poort 3001 en met ruime time-out: een afgebroken /_next/image-verzoek laat dat
+# formaat in Next.js 16.2.3 vastlopen tot een herstart (zie nginx proxy_ignore_client_abort).
+log "Stap 6/6 — Afbeeldingscache opwarmen..."
+for _ in $(seq 1 30); do
+  curl -s -o /dev/null --max-time 5 http://127.0.0.1:3001/ && break
+  sleep 1
+done
+WIDTHS="32 48 64 96 128 256 384 640 750 828 1080 1200 1920 2048 3840"
+for f in public/*.png public/*.jpg; do
+  [ -e "$f" ] || continue
+  name=$(basename "$f")
+  for w in $WIDTHS; do
+    echo "http://127.0.0.1:3001/_next/image?url=%2F${name}&w=${w}&q=75"
+  done
+done | xargs -P 3 -n 1 curl -s -o /dev/null --max-time 120 -H "Accept: image/avif,image/webp,*/*" \
+  || warn "Opwarmen deels mislukt (niet kritisch)."
 
 # ── Klaar ─────────────────────────────────────────────────────────────────────
 echo "────────────────────────────────────────────────"
